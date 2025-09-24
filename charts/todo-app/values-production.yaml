@@ -1,0 +1,49 @@
+environment: production
+
+replicaCount: 3
+
+image:
+  tag: "v1.0.0"
+
+ingress:
+  enabled: true
+  className: "nginx-production"
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+  hosts:
+    - host: todo.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: todo-tls
+      hosts:
+        - todo.example.com
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+postgresql:
+  primary:
+    resources:
+      limits:
+        memory: 1Gi
+        cpu: 500m
+      requests:
+        memory: 512Mi
+        cpu: 250m
+    persistence:
+      size: 20Gi
+  auth:
+    password: "changeme-prod-password"  # In real setup, use sealed-secrets or external-secrets

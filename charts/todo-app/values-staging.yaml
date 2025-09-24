@@ -1,0 +1,35 @@
+environment: staging
+
+replicaCount: 2
+
+image:
+  tag: "staging"
+
+ingress:
+  enabled: true
+  className: "nginx-staging"
+  hosts:
+    - host: todo-staging.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+postgresql:
+  primary:
+    resources:
+      limits:
+        memory: 256Mi
+        cpu: 200m
+      requests:
+        memory: 128Mi
+        cpu: 100m
+    persistence:
+      size: 5Gi

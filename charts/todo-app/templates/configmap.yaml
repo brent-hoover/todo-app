@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "todo-app.fullname" . }}
+  labels:
+    {{- include "todo-app.labels" . | nindent 4 }}
+data:
+  ENVIRONMENT: {{ .Values.environment }}
+  DB_HOST: {{ include "todo-app.databaseHost" . }}
+  DB_PORT: {{ include "todo-app.databasePort" . | quote }}
+  DB_NAME: {{ include "todo-app.databaseName" . }}

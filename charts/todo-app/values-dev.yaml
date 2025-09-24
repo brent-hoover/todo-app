@@ -1,0 +1,33 @@
+environment: development
+
+replicaCount: 1
+
+image:
+  tag: "dev"
+
+ingress:
+  enabled: true
+  className: "nginx-dev"
+  hosts:
+    - host: todo-dev.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+postgresql:
+  primary:
+    resources:
+      limits:
+        memory: 128Mi
+        cpu: 100m
+      requests:
+        memory: 64Mi
+        cpu: 50m
